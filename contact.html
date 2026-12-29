@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script>
+    // Apply saved theme before first paint (dark is the default)
+    try { if (localStorage.getItem('akmTheme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
+  <title>CONTACT // ARKAR MOE // RETRO PIXEL PORTFOLIO</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Retro Pixel & Myanmar Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            pixel: ['"Press Start 2P"', '"Noto Sans Myanmar"', 'monospace'],
+            term: ['"VT323"', '"Noto Sans Myanmar"', 'monospace'],
+            mm: ['"Noto Sans Myanmar"', '"VT323"', 'sans-serif'],
+          },
+          colors: {
+            arcade: {
+              bg: 'rgb(var(--c-bg) / <alpha-value>)',
+              panel: 'rgb(var(--c-panel) / <alpha-value>)',
+              border: 'rgb(var(--c-border) / <alpha-value>)',
+              green: 'rgb(var(--c-green) / <alpha-value>)',
+              amber: 'rgb(var(--c-amber) / <alpha-value>)',
+              cyan: 'rgb(var(--c-cyan) / <alpha-value>)',
+              pink: 'rgb(var(--c-pink) / <alpha-value>)',
+              text: 'rgb(var(--c-text) / <alpha-value>)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --c-bg: 18 16 29;
+      --c-panel: 26 23 43;
+      --c-border: 46 42 74;
+      --c-green: 0 255 102;
+      --c-amber: 255 204 0;
+      --c-cyan: 0 229 255;
+      --c-pink: 255 77 148;
+      --c-text: 230 237 243;
+      --bg: #12101d;
+      --panel: #1a172b;
+      --neon-green: #00ff66;
+      --neon-amber: #ffcc00;
+      --neon-cyan: #00e5ff;
+      --neon-pink: #ff4d94;
+      --box-border: #3c3663;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #e6edf3;
+      font-family: 'VT323', 'Noto Sans Myanmar', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Crisp Retro Pixel Borders & Hard Drop Shadows (No Blur) */
+    .pixel-box {
+      background-color: var(--panel);
+      border: 3px solid var(--box-border);
+      box-shadow: 5px 5px 0px #000000;
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.1s ease;
+    }
+
+    .pixel-box:hover {
+      border-color: var(--neon-green);
+    }
+
+    .pixel-box-green {
+      border: 3px solid var(--neon-green);
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    .pixel-box-amber {
+      border: 3px solid var(--neon-amber);
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    .pixel-box-cyan {
+      border: 3px solid var(--neon-cyan);
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    /* Arcade Press Button Effect */
+    .pixel-btn {
+      font-family: 'Press Start 2P', 'Noto Sans Myanmar', monospace;
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .pixel-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    .pixel-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+
+    /* Dark theme buttons: white shadow (same design as light theme) */
+    .pixel-btn {
+      box-shadow: 4px 4px 0px #ffffff;
+    }
+
+    .pixel-btn:hover {
+      box-shadow: 5px 5px 0px #ffffff;
+    }
+
+    .pixel-btn:active {
+      box-shadow: 1px 1px 0px #ffffff;
+    }
+
+    html.light .pixel-btn {
+      box-shadow: 4px 4px 0px #000000;
+    }
+
+    html.light .pixel-btn:hover {
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    html.light .pixel-btn:active {
+      box-shadow: 1px 1px 0px #000000;
+    }
+
+    /* Filter Tab Active State */
+    .filter-btn.active {
+      background-color: var(--neon-green);
+      color: #000000;
+      border-color: #000000;
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18) 0px,
+        rgba(0, 0, 0, 0.18) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+    }
+
+    .crt-overlay.hidden-crt {
+      opacity: 0;
+    }
+
+    /* Pixel-Art Progress Bar */
+    .pixel-bar-track {
+      width: 100%;
+      height: 16px;
+      background-color: #090810;
+      border: 2px solid #000000;
+      box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.6);
+      padding: 2px;
+    }
+
+    .pixel-bar-fill {
+      height: 100%;
+      background-image: repeating-linear-gradient(
+        90deg,
+        currentColor 0px,
+        currentColor 8px,
+        transparent 8px,
+        transparent 10px
+      );
+    }
+
+    /* Blinking Cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .blink-cursor {
+      animation: blink 1s steps(1, end) infinite;
+    }
+
+    /* Status Dot Pulse */
+    @keyframes pixelPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .status-pulse {
+      animation: pixelPulse 1.4s steps(2, end) infinite;
+    }
+
+    /* Toast / Retro Message Box */
+    #retro-toast {
+      position: fixed;
+      bottom: 76px;
+      right: 24px;
+      z-index: 1000;
+      transform: translateY(140%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.2s steps(4), opacity 0.2s steps(4), visibility 0.2s steps(4);
+    }
+
+    #retro-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  </style>
+  <style>
+    /* Terminal Popup */
+    #terminal-popup {
+      position: fixed;
+      right: 16px;
+      bottom: 76px;
+      z-index: 1001;
+      width: 440px;
+      min-width: 280px;
+      max-width: calc(100vw - 32px);
+      height: 300px;
+      min-height: 180px;
+      max-height: calc(100vh - 100px);
+      background: #07060e;
+      border: 3px solid var(--neon-green);
+      box-shadow: 6px 6px 0 #000000;
+      display: flex;
+      flex-direction: column;
+      font-family: 'VT323', 'Noto Sans Myanmar', monospace;
+      resize: both;
+      overflow: hidden;
+    }
+
+    #terminal-popup.hidden {
+      display: none;
+    }
+
+    .terminal-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--neon-green);
+      color: #000000;
+      padding: 4px 8px;
+      font-family: 'Press Start 2P', 'Noto Sans Myanmar', monospace;
+      font-size: 9px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    #terminal-close {
+      background: #000000;
+      color: var(--neon-green);
+      border: 2px solid #000000;
+      padding: 2px 6px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      cursor: pointer;
+    }
+
+    .terminal-title-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #terminal-settings {
+      background: #000000;
+      color: var(--neon-green);
+      border: 2px solid #000000;
+      padding: 2px 6px;
+      font-size: 12px;
+      line-height: 1.1;
+      cursor: pointer;
+    }
+
+    .terminal-settings-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #000000;
+      border-bottom: 2px dashed #2e2a4a;
+      color: var(--neon-amber);
+      font-family: 'VT323', 'Noto Sans Myanmar', monospace;
+      font-size: 16px;
+    }
+
+    .terminal-settings-panel.hidden {
+      display: none;
+    }
+
+    .terminal-font-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .terminal-settings-panel button {
+      background: #000000;
+      color: var(--neon-green);
+      border: 2px solid var(--neon-green);
+      font-family: 'Press Start 2P', 'Noto Sans Myanmar', monospace;
+      font-size: 9px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    #terminal-output {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      color: var(--neon-green);
+      font-size: var(--term-font, 18px);
+      line-height: 1.25;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .terminal-line {
+      margin-bottom: 2px;
+    }
+
+    .terminal-cmd {
+      color: #e6edf3;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 2px dashed #2e2a4a;
+      padding: 6px 12px;
+      color: var(--neon-green);
+      font-size: var(--term-font, 18px);
+    }
+
+    #terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #e6edf3;
+      font-family: 'VT323', 'Noto Sans Myanmar', monospace;
+      font-size: var(--term-font, 18px);
+      caret-color: var(--neon-green);
+    }
+
+    .terminal-suggest {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 12px 8px;
+    }
+
+    .terminal-suggest:empty {
+      display: none;
+    }
+
+    .terminal-suggest button {
+      background: #000000;
+      color: var(--neon-amber);
+      border: 2px solid var(--neon-amber);
+      font-family: 'VT323', 'Noto Sans Myanmar', monospace;
+      font-size: calc(var(--term-font, 18px) - 2px);
+      line-height: 1.2;
+      padding: 0 8px;
+      cursor: pointer;
+    }
+
+    .terminal-suggest button:hover {
+      background: var(--neon-amber);
+      color: #000000;
+    }
+  </style>
+  <style>
+    /* Hidden Scrollbars (page and terminal) */
+    html, body, #terminal-output, #terminal-output * {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    #terminal-output::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    /* Back To Top Button */
+    #back-to-top {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      bottom: auto;
+      z-index: 1001;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(20px, -50%);
+      transition: opacity 0.15s steps(3), transform 0.15s steps(3);
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(0, -50%);
+      animation: topFloat 1.6s steps(4) infinite;
+    }
+
+    @keyframes topFloat {
+      0%, 100% { transform: translate(0, -50%); }
+      50% { transform: translate(0, calc(-50% - 6px)); }
+    }
+  </style>
+  <style>
+    /* Light Theme */
+    html.light {
+      --c-bg: 244 241 232;
+      --c-panel: 255 253 245;
+      --c-border: 201 194 176;
+      --c-green: 0 150 70;
+      --c-amber: 168 96 0;
+      --c-cyan: 0 120 150;
+      --c-pink: 200 30 100;
+      --c-text: 27 24 48;
+      --bg: #f4f1e8;
+      --panel: #fffdf5;
+      --neon-green: #009646;
+      --neon-amber: #a86000;
+      --neon-cyan: #007896;
+      --neon-pink: #c81e64;
+      --box-border: #bdb49e;
+      color-scheme: light;
+    }
+
+    html.light body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+      color: #1b1830;
+    }
+
+    html.light .text-white {
+      color: #1b1830;
+    }
+
+    html.light .bg-black {
+      background-color: #ece5d3;
+    }
+
+    html.light .pixel-bar-track {
+      background-color: #ddd5c2;
+    }
+
+    html.light .crt-overlay {
+      opacity: 0.3;
+    }
+
+    /* Theme Photos */
+    .theme-img-dark,
+    .theme-img-light {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .theme-img-light {
+      display: none;
+    }
+
+    html.light .theme-img-light {
+      display: block;
+    }
+
+    html.light .theme-img-dark {
+      display: none;
+    }
+
+    /* The terminal popup stays dark in light theme */
+    html.light #terminal-popup {
+      --neon-green: #00ff66;
+      --neon-amber: #ffcc00;
+      --neon-cyan: #00e5ff;
+      background: #07060e;
+      color: #e6edf3;
+    }
+  </style>
+  <style>
+    /* Nav Link Hover & Active */
+    .nav-link {
+      --nav-c: #ffffff;
+      --nav-t: #000000;
+      --nav-s: #ffffff;
+      --nav-a: #000000;
+      --nav-b: var(--neon-green);
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+      padding: 2px 5px;
+      border: 2px solid transparent;
+      transition: color 0.15s steps(2), background-color 0.15s steps(2), box-shadow 0.1s steps(2), transform 0.1s steps(2);
+    }
+
+    .nav-link[href="learn.html"],
+    .nav-link[href="projects.html"] { --nav-b: var(--neon-cyan); }
+    .nav-link[href="contact.html"] { --nav-b: var(--neon-pink); }
+
+    /* Light theme: per-link colors like before */
+    html.light .nav-link {
+      --nav-c: var(--neon-green);
+      --nav-t: #000000;
+      --nav-s: #000000;
+      --nav-a: #000000;
+    }
+
+    html.light .nav-link[href="learn.html"],
+    html.light .nav-link[href="projects.html"] { --nav-c: var(--neon-cyan); --nav-b: var(--neon-cyan); }
+    html.light .nav-link[href="contact.html"] { --nav-c: var(--neon-pink); --nav-b: var(--neon-pink); }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--nav-t);
+      background-color: var(--nav-c);
+      border-color: #000000;
+      outline: none;
+      transform: translate(-1px, -1px);
+    }
+
+    .nav-link.active {
+      color: var(--nav-a);
+      background-color: var(--nav-b);
+      border-color: #000000;
+      box-shadow: 3px 3px 0 var(--nav-s);
+      z-index: 2;
+    }
+
+    .nav-link.active:hover,
+    .nav-link.active:focus-visible {
+      color: var(--nav-a);
+      background-color: var(--nav-b);
+      border-color: #000000;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--nav-s);
+    }
+  </style>
+  <style>
+    /* Page Transition (open up) for main content; nav and footer stay still */
+    html { background-color: var(--bg); }
+
+    @keyframes pageOpen {
+      from {
+        opacity: 0;
+        clip-path: inset(0 50% 0 50%);
+      }
+      to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    main.page-enter {
+      animation: pageOpen 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CRT Scanline Overlay -->
+  <div id="crt-overlay" class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Top Live System Status Bar -->
+  <div class="bg-black border-b-2 border-arcade-green text-arcade-green px-4 py-1.5 text-sm md:text-base flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 font-term tracking-wider">
+      <span class="inline-block w-2.5 h-2.5 bg-arcade-green status-pulse"></span>
+      <span>SYSTEM STATUS: <strong class="text-white">ONLINE</strong></span>
+    </div>
+    <div class="flex items-center gap-4 text-xs sm:text-sm font-term">
+      <span class="text-arcade-cyan" id="live-clock">12:00:00 AM</span>
+      <span class="text-arcade-amber hidden sm:inline">LVL 99</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header / Navbar -->
+  <header class="sticky top-0 z-50 bg-arcade-bg/95 border-b-4 border-black shadow-[0_4px_0_rgba(0,0,0,0.6)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Handle -->
+      <a href="index.html" class="font-pixel text-xs sm:text-sm text-arcade-green hover:text-arcade-amber transition flex items-center gap-1">
+        <span>root@akm:~#</span><span class="blink-cursor">_</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden xl:flex flex-1 items-center justify-between gap-1 mx-2 font-pixel text-[11px] tracking-tight">
+        <a href="index.html" class="nav-link text-white hover:text-arcade-green transition">/HOME</a>
+        <a href="about.html" class="nav-link text-white hover:text-arcade-green transition">/ABOUT</a>
+        <a href="skills.html" class="nav-link text-white hover:text-arcade-green transition">/SKILLS</a>
+        <a href="certs.html" class="nav-link text-white hover:text-arcade-green transition">/CERTS</a>
+        <a href="learn.html" class="nav-link text-white hover:text-arcade-cyan transition">/LEARN</a>
+        <a href="projects.html" class="nav-link text-white hover:text-arcade-cyan transition">/PROJECTS</a>
+        <a href="contact.html" class="nav-link text-white hover:text-arcade-pink transition">/CONTACT</a>
+      </nav>
+
+      <!-- CRT Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="terminal-toggle"
+          type="button"
+          class="pixel-btn bg-arcade-panel text-arcade-green text-[9px] sm:text-[10px] px-2.5 py-2 whitespace-nowrap hover:bg-arcade-green hover:text-black"
+          title="Open Terminal"
+        >
+          &gt;_ TERMINAL: <span id="terminal-state">OFF</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="xl:hidden pixel-btn bg-arcade-green text-black text-[10px] px-2.5 py-2 whitespace-nowrap"
+          aria-label="Toggle navigation menu"
+        >
+          MENU
+        </button>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          class="hidden xl:inline-flex pixel-btn bg-arcade-panel text-arcade-amber text-[9px] sm:text-[10px] px-2.5 py-2 whitespace-nowrap hover:bg-arcade-amber hover:text-black"
+          title="Change theme"
+        >
+          <span id="theme-state">DARK</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <nav id="mobile-menu" class="hidden xl:hidden bg-arcade-panel border-t-2 border-black px-4 py-4 flex flex-col gap-4 font-pixel text-sm">
+      <a href="index.html" class="mobile-nav-link nav-link text-white hover:text-arcade-green">/HOME</a>
+      <a href="about.html" class="mobile-nav-link nav-link text-white hover:text-arcade-green">/ABOUT</a>
+      <a href="skills.html" class="mobile-nav-link nav-link text-white hover:text-arcade-green">/SKILLS</a>
+      <a href="certs.html" class="mobile-nav-link nav-link text-white hover:text-arcade-green">/CERTS</a>
+      <a href="learn.html" class="mobile-nav-link nav-link text-white hover:text-arcade-cyan">/LEARN</a>
+      <a href="projects.html" class="mobile-nav-link nav-link text-white hover:text-arcade-cyan">/PROJECTS</a>
+      <a href="contact.html" class="mobile-nav-link nav-link text-white hover:text-arcade-pink">/CONTACT</a>
+      <button
+        id="theme-toggle-mobile"
+        type="button"
+        class="pixel-btn bg-arcade-amber text-black text-[10px] px-3 py-2 self-start whitespace-nowrap"
+        title="Change theme"
+      >
+        THEME: <span id="theme-state-mobile">DARK</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 sm:py-12 space-y-16">
+
+    <!-- ==================== 5. CONTACTS SECTION ==================== -->
+    <section id="contact" class="scroll-mt-24">
+      <p class="font-term text-xl text-arcade-pink">&gt; $ ping arkar-moe</p>
+      <h2 class="font-pixel text-lg sm:text-xl text-white mt-1 mb-6">CONNECT / SAVE POINT</h2>
+
+      <div class="pixel-box-cyan bg-arcade-panel p-6 sm:p-8 text-center">
+        <p class="font-mm text-base sm:text-lg text-arcade-text/90 max-w-2xl mx-auto">
+          Project များ၊ Collaboration များ သို့မဟုတ် Cybersecurity ဆွေးနွေးမှုများအတွက် အောက်ပါ Link များမှတစ်ဆင့် ဆက်သွယ်နိုင်ပါသည်။
+        </p>
+        <p class="font-term text-lg text-arcade-amber mt-1">
+          (Swap the placeholder URLs below with your real profile links)
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 mt-8">
+          <a
+            href="https://facebook.com/your-username"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pixel-btn bg-[#1877f2] text-white hover:text-black text-[10px] sm:text-xs px-5 py-3 hover:bg-white"
+          >
+            FACEBOOK
+          </a>
+
+          <a
+            href="https://linkedin.com/in/your-username"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pixel-btn bg-[#0a66c2] text-white hover:text-black text-[10px] sm:text-xs px-5 py-3 hover:bg-white"
+          >
+            LINKEDIN
+          </a>
+
+          <a
+            href="https://github.com/your-username"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pixel-btn bg-arcade-green text-black text-[10px] sm:text-xs px-5 py-3 hover:bg-white"
+          >
+            GITHUB
+          </a>
+
+          <a
+            href="https://t.me/your-username"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pixel-btn bg-arcade-cyan text-black text-[10px] sm:text-xs px-5 py-3 hover:bg-white"
+          >
+            TELEGRAM
+          </a>
+
+          <button
+            type="button"
+            onclick="handleCvDownload()"
+            class="pixel-btn bg-arcade-amber text-black text-[10px] sm:text-xs px-5 py-3 hover:bg-white"
+          >
+            DOWNLOAD CV
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 6. RETRO FOOTER ==================== -->
+  <footer class="mt-16 bg-black border-t-4 border-arcade-green py-6 px-4 text-center">
+    <p class="font-pixel text-[10px] sm:text-xs text-arcade-green leading-relaxed">
+      © 2026 ARKAR MOE
+    </p>
+  </footer>
+
+  <!-- Retro Notification Toast (Replaces alert()) -->
+  <div id="retro-toast" class="pixel-box-amber bg-black px-5 py-3 max-w-xs" role="status" aria-live="polite">
+    <p class="font-pixel text-[10px] text-arcade-amber">SYSTEM NOTICE</p>
+    <p id="retro-toast-msg" class="font-term text-lg text-white mt-1">CV link placeholder ready.</p>
+  </div>
+
+  <script>
+    // 1. Live Clock in Status Bar
+    function updateClock() {
+      const now = new Date();
+      const h = now.getHours();
+      const h12 = h % 12 || 12;
+      const timeStr = String(h12).padStart(2, '0') + ':' +
+        String(now.getMinutes()).padStart(2, '0') + ':' +
+        String(now.getSeconds()).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) clockEl.textContent = timeStr;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. CRT Scanline Control (used by the terminal: crt on / crt off)
+    const crtOverlay = document.getElementById('crt-overlay');
+    let crtOn = true;
+
+    function setCrt(on) {
+      crtOn = on;
+      crtOverlay.classList.toggle('hidden-crt', !crtOn);
+      showToast(`CRT SCANLINES: ${crtOn ? 'ENABLED' : 'DISABLED'}`);
+    }
+
+    // 3. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 4. Project Filter Tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          const categories = card.getAttribute('data-category').split(' ');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 5. Retro Toast Notification (No alert())
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('retro-toast');
+      const msgEl = document.getElementById('retro-toast-msg');
+      msgEl.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // 5d. Social buttons with placeholder links show a notice
+    document.querySelectorAll('a[href*="your-username"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast(a.textContent.trim() + ': link coming soon.');
+      });
+    });
+
+    // 6. Placeholder CV Download Action
+    function handleCvDownload() {
+      showToast('Replace handleCvDownload() with your PDF CV URL!');
+    }
+  </script>
+  <div id="terminal-popup" class="hidden" role="dialog" aria-label="Terminal">
+    <div class="terminal-titlebar">
+      <span>root@akm: ~</span>
+      <span class="terminal-title-actions">
+        <button id="terminal-settings" type="button" aria-label="Terminal settings" title="Font size">&#9881;</button>
+        <button id="terminal-close" type="button" aria-label="Close terminal">X</button>
+      </span>
+    </div>
+    <div id="terminal-settings-panel" class="terminal-settings-panel hidden">
+      <span>FONT SIZE</span>
+      <span class="terminal-font-controls">
+        <button id="terminal-font-dec" type="button" aria-label="Smaller font">A-</button>
+        <span id="terminal-font-size">18px</span>
+        <button id="terminal-font-inc" type="button" aria-label="Bigger font">A+</button>
+      </span>
+    </div>
+    <div id="terminal-output" class="terminal-body"></div>
+    <div id="terminal-suggest" class="terminal-suggest" aria-live="polite"></div>
+    <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+      <span>root@akm:~#</span>
+      <input id="terminal-input" type="text" spellcheck="false" aria-label="Terminal command" />
+    </form>
+  </div>
+
+  <script>
+    // 8. Terminal Popup
+    const termPopup = document.getElementById('terminal-popup');
+    const termToggleBtn = document.getElementById('terminal-toggle');
+    const termStateEl = document.getElementById('terminal-state');
+    const termOutput = document.getElementById('terminal-output');
+    const termSuggest = document.getElementById('terminal-suggest');
+    const termForm = document.getElementById('terminal-form');
+    const termInput = document.getElementById('terminal-input');
+    const termClose = document.getElementById('terminal-close');
+
+    // Terminal font size settings (gear button in the title bar)
+    (function termSettings() {
+      const btn = document.getElementById('terminal-settings');
+      const panel = document.getElementById('terminal-settings-panel');
+      const dec = document.getElementById('terminal-font-dec');
+      const inc = document.getElementById('terminal-font-inc');
+      const label = document.getElementById('terminal-font-size');
+      if (!btn || !panel || !dec || !inc || !label) return;
+      let size = 18;
+      try {
+        size = parseInt(localStorage.getItem('akmTermFont'), 10) || 18;
+      } catch (err) {}
+
+      function apply() {
+        size = Math.min(28, Math.max(12, size));
+        termPopup.style.setProperty('--term-font', size + 'px');
+        label.textContent = size + 'px';
+        try {
+          localStorage.setItem('akmTermFont', String(size));
+        } catch (err) {}
+      }
+
+      btn.addEventListener('click', () => panel.classList.toggle('hidden'));
+      dec.addEventListener('click', () => { size -= 2; apply(); });
+      inc.addEventListener('click', () => { size += 2; apply(); });
+      apply();
+    })();
+
+    const termPages = ['home', 'about', 'skills', 'edu', 'certs', 'learn', 'projects', 'contact'];
+    const termCommands = ['help', 'crt on', 'crt off', 'ls', 'open', 'find', 'whoami', 'date', 'echo', 'clear', 'exit'];
+    const termData = {
+      posts: [
+        { name: 'Post title placeholder 01', tags: 'post 01 placeholder tutorial learning share', page: 'learn' },
+        { name: 'Post title placeholder 02', tags: 'post 02 placeholder tutorial learning share', page: 'learn' },
+        { name: 'Post title placeholder 03', tags: 'post 03 placeholder tutorial learning share', page: 'learn' },
+        { name: 'Post title placeholder 04', tags: 'post 04 placeholder tutorial learning share', page: 'learn' },
+        { name: 'Post title placeholder 05', tags: 'post 05 placeholder tutorial learning share', page: 'learn' },
+        { name: 'Post title placeholder 06', tags: 'post 06 placeholder tutorial learning share', page: 'learn' }
+      ],
+      projects: [
+        { name: 'UCSTGO Alumni Network Portal', tags: 'web portal alumni ucstgo network directory batch chat photo gallery job board qr donation', page: 'projects' },
+        { name: 'HOME_SERVE_SYS', tags: 'full-stack fullstack home service booking web app security filters 56 test suite', page: 'projects' },
+        { name: 'A-Tu-Thwar E-Bike Sharing System', tags: 'java rmi e-bike sharing hotel station pin bagan map distributed', page: 'projects' },
+        { name: 'Geo Green', tags: '3d three.js webxr environment water quality ph dissolved oxygen turbidity phytoremediation prototype', page: 'projects' }
+      ]
+    };
+    let termLog = [];
+
+    function termSaveLog() {
+      try { sessionStorage.setItem('akmTermLog', JSON.stringify(termLog)); } catch (e) {}
+    }
+
+    function termAppendLine(text, cls) {
+      const line = document.createElement('div');
+      line.className = 'terminal-line' + (cls ? ' ' + cls : '');
+      line.textContent = text;
+      termOutput.appendChild(line);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    function termPrint(text, cls) {
+      termLog.push({ t: text, cls: cls || '' });
+      if (termLog.length > 200) termLog.shift();
+      termSaveLog();
+      termAppendLine(text, cls);
+    }
+
+    function termOpen() {
+      termPopup.classList.remove('hidden');
+      termStateEl.textContent = 'ON';
+      try { sessionStorage.setItem('akmTermOpen', '1'); } catch (e) {}
+      termInput.focus();
+    }
+
+    function termCloseFn() {
+      termPopup.classList.add('hidden');
+      termStateEl.textContent = 'OFF';
+      termSuggest.innerHTML = '';
+      try { sessionStorage.setItem('akmTermOpen', '0'); } catch (e) {}
+    }
+
+    function termToggle() {
+      if (termPopup.classList.contains('hidden')) termOpen();
+      else termCloseFn();
+    }
+
+    // Search the page that has the search bar, or open it with ?q=
+    function termOpenFilter(page, q) {
+      const input = document.getElementById(page === 'learn' ? 'post-search' : 'project-search');
+      if (input) {
+        input.value = q;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        termPrint('showing results on this page.');
+      } else {
+        termPrint('opening ' + page + '.html ...');
+        window.location.href = page + '.html?q=' + encodeURIComponent(q);
+      }
+    }
+
+    // Autosuggest for commands and for "open <page>"
+    function termCandidates(val) {
+      const v = val.toLowerCase();
+      if (v === 'open') return termPages.map((p) => 'open ' + p);
+      if (v.startsWith('open ')) {
+        const arg = v.slice(5).trim();
+        return termPages.filter((p) => p.startsWith(arg)).map((p) => 'open ' + p);
+      }
+      if (!v.trim()) return [];
+      if (v === 'find') return ['find posts ', 'find projects '];
+      if (v.startsWith('find ')) {
+        const arg = v.slice(5).trim();
+        if (v.endsWith(' ')) return [];
+        if (arg.includes(' ')) return [];
+        const scopes = ['posts', 'projects'];
+        return scopes
+          .filter((s) => s.startsWith(arg) || (arg === 'prj' && s === 'projects'))
+          .map((s) => 'find ' + s + ' ');
+      }
+      if (v.startsWith('crt')) return ['crt on', 'crt off'].filter((c) => c.startsWith(v));
+      return termCommands.filter((c) => c.startsWith(v) && !c.includes(' '));
+    }
+
+    function termShowSuggest() {
+      const val = termInput.value.trim().toLowerCase();
+      const list = termCandidates(val);
+      termSuggest.innerHTML = '';
+      if (!list.length) return;
+      if (list.length === 1 && list[0] === val) return;
+      list.forEach((c) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = c;
+        btn.addEventListener('click', () => {
+          termInput.value = '';
+          termRun(c);
+          termShowSuggest();
+          termInput.focus();
+        });
+        termSuggest.appendChild(btn);
+      });
+    }
+
+    function termRun(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      termPrint('root@akm:~# ' + cmd, 'terminal-cmd');
+      const parts = cmd.toLowerCase().split(/\s+/);
+      const c = parts[0];
+      if (c === 'help') {
+        termPrint('Available commands:');
+        termPrint('  help            show this list');
+        termPrint('  crt on | off    toggle scanline effect');
+        termPrint('  ls              list pages');
+        termPrint('  open <page>     go to about, skills, certs, learn, projects, contact, home (edu opens about)');
+        termPrint('  whoami          show profile');
+        termPrint('  date            show date and time');
+        termPrint('  echo <text>     print text');
+        termPrint('  find posts <q>  search learning posts');
+        termPrint('  find projects <q>  search projects (prj works too)');
+        termPrint('  find <q>        search posts and projects');
+        termPrint('  clear           clear the screen');
+        termPrint('  exit            close terminal');
+        termPrint('  Tip: type h after "open" and press Tab to complete.');
+      } else if (c === 'crt') {
+        const arg = parts[1];
+        if (arg === 'on') { setCrt(true); termPrint('CRT scanlines: ON'); }
+        else if (arg === 'off') { setCrt(false); termPrint('CRT scanlines: OFF'); }
+        else termPrint('usage: crt on | off');
+      } else if (c === 'ls') {
+        termPrint('about.html  skills.html  certs.html');
+        termPrint('learn.html  projects.html  contact.html');
+      } else if (c === 'open') {
+        const page = parts[1];
+        if (!page) {
+          termPrint('usage: open <page>');
+          termPrint('pages: ' + termPages.join(', '));
+        } else if (page === 'home') {
+          window.location.href = 'index.html';
+        } else if (termPages.includes(page)) {
+          window.location.href = (page === 'edu' ? 'about.html#edu' : page + '.html');
+        } else {
+          const match = termPages.filter((p) => p.startsWith(page));
+          termPrint('open: unknown page: ' + page);
+          if (match.length) termPrint('did you mean: ' + match.map((p) => 'open ' + p).join(' | '));
+        }
+      } else if (termPages.includes(c) && c !== 'home') {
+        window.location.href = (c === 'edu' ? 'about.html#edu' : c + '.html');
+      } else if (c === 'home') {
+        window.location.href = 'index.html';
+      } else if (c === 'find' || c === 'search') {
+        if (!cmd.includes(' ')) {
+          termPrint('usage: find posts <word> | find projects <word> | find <word>');
+        } else {
+          const argRaw = cmd.slice(cmd.indexOf(' ') + 1).trim();
+          const words = argRaw.toLowerCase().split(/\s+/);
+          let scope = 'all';
+          let q = argRaw.toLowerCase();
+          if (words[0] === 'posts' || words[0] === 'post') { scope = 'posts'; q = words.slice(1).join(' '); }
+          else if (words[0] === 'projects' || words[0] === 'project' || words[0] === 'prj') { scope = 'projects'; q = words.slice(1).join(' '); }
+          if (!q) {
+            termPrint('usage: find ' + scope + ' <word>');
+          } else {
+            const hits = { posts: [], projects: [] };
+            ['posts', 'projects'].forEach((group) => {
+              if (scope !== 'all' && scope !== group) return;
+              termData[group].forEach((item) => {
+                const hay = (item.name + ' ' + item.tags).toLowerCase();
+                if (hay.includes(q)) hits[group].push(item.name);
+              });
+            });
+            const found = hits.posts.length + hits.projects.length;
+            hits.posts.forEach((n) => termPrint('[learn] ' + n));
+            hits.projects.forEach((n) => termPrint('[projects] ' + n));
+            if (!found) {
+              termPrint('no match for: ' + q);
+            } else {
+              termPrint(found + ' match' + (found === 1 ? '' : 'es') + ' found.');
+              if (hits.posts.length && !hits.projects.length) termOpenFilter('learn', q);
+              else if (hits.projects.length && !hits.posts.length) termOpenFilter('projects', q);
+              else termPrint('Type: open learn or open projects');
+            }
+          }
+        }
+      } else if (c === 'whoami') {
+        termPrint('Arkar Moe (အာကာမိုး)');
+        termPrint('Cyber Analyst & Web Developer');
+        termPrint('Education: University of Computer Studies, Taungoo (UCSTGO)');
+        termPrint('  Field: Computer Science, Software Engineering, Cybersecurity');
+        termPrint('  Status: ACTIVE  |  Type: open edu to see full record');
+      } else if (c === 'date') {
+        termPrint(new Date().toString());
+      } else if (c === 'echo') {
+        termPrint(cmd.slice(5));
+      } else if (c === 'clear') {
+        termLog = [];
+        termSaveLog();
+        termOutput.innerHTML = '';
+      } else if (c === 'exit' || c === 'close' || c === 'quit') {
+        termCloseFn();
+      } else {
+        termPrint(c + ': command not found. Type help.');
+      }
+    }
+
+    // Restore log and open state after page change (open <page> keeps the terminal open)
+    (function termBoot() {
+      let saved = [];
+      try { saved = JSON.parse(sessionStorage.getItem('akmTermLog') || '[]'); } catch (e) {}
+      if (Array.isArray(saved) && saved.length) {
+        termLog = saved;
+        termLog.forEach((item) => termAppendLine(item.t, item.cls));
+      } else {
+        termPrint('root@akm:~# system online');
+        termPrint("Type 'help' to see commands.");
+      }
+      let wasOpen = '0';
+      try { wasOpen = sessionStorage.getItem('akmTermOpen') || '0'; } catch (e) {}
+      if (wasOpen === '1') termOpen();
+    })();
+
+    termToggleBtn.addEventListener('click', termToggle);
+    termClose.addEventListener('click', termCloseFn);
+    termInput.addEventListener('input', termShowSuggest);
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const list = termCandidates(termInput.value);
+        if (list.length) {
+          e.preventDefault();
+          termInput.value = list[0];
+          if (list.length === 1 && list[0] === termInput.value.trim().toLowerCase()) {
+            termInput.value = list[0] + ' ';
+          }
+          termShowSuggest();
+        }
+      }
+    });
+    termForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      termRun(termInput.value);
+      termInput.value = '';
+      termShowSuggest();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !termPopup.classList.contains('hidden')) termCloseFn();
+    });
+
+    // Drag terminal by its title bar: place it anywhere on the screen
+    (function termDrag() {
+      const bar = termPopup.querySelector('.terminal-titlebar');
+      if (!bar) return;
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+      function place(l, t) {
+        const r = termPopup.getBoundingClientRect();
+        const maxL = Math.max(0, window.innerWidth - r.width);
+        const maxT = Math.max(0, window.innerHeight - r.height);
+        termPopup.style.left = Math.min(Math.max(0, l), maxL) + 'px';
+        termPopup.style.top = Math.min(Math.max(0, t), maxT) + 'px';
+        termPopup.style.right = 'auto';
+        termPopup.style.bottom = 'auto';
+      }
+
+      bar.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        const r = termPopup.getBoundingClientRect();
+        dragging = true;
+        sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+        try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+        bar.style.cursor = 'grabbing';
+        e.preventDefault();
+      });
+
+      bar.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        place(ox + e.clientX - sx, oy + e.clientY - sy);
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        bar.style.cursor = '';
+        try { bar.releasePointerCapture(e.pointerId); } catch (err) {}
+        try {
+          sessionStorage.setItem('akmTermPos', JSON.stringify({ l: termPopup.style.left, t: termPopup.style.top }));
+        } catch (err) {}
+      }
+      bar.addEventListener('pointerup', endDrag);
+      bar.addEventListener('pointercancel', endDrag);
+
+      try {
+        const p = JSON.parse(sessionStorage.getItem('akmTermPos') || 'null');
+        if (p && p.l && p.t) {
+          termPopup.style.left = p.l;
+          termPopup.style.top = p.t;
+          termPopup.style.right = 'auto';
+          termPopup.style.bottom = 'auto';
+        }
+      } catch (err) {}
+
+      window.addEventListener('resize', () => {
+        if (termPopup.style.left && termPopup.style.left !== 'auto') {
+          place(parseFloat(termPopup.style.left), parseFloat(termPopup.style.top));
+        }
+      });
+    })();
+  </script>
+  <button id="back-to-top" type="button" class="pixel-btn bg-arcade-green text-black text-[10px] sm:text-xs px-4 py-3 hover:bg-white" aria-label="Back to top">
+    ^ TOP
+  </button>
+
+  <script>
+    // 9. Back To Top Button
+    const backToTopBtn = document.getElementById('back-to-top');
+    function updateBackToTop() {
+      if (window.scrollY > 300) backToTopBtn.classList.add('show');
+      else backToTopBtn.classList.remove('show');
+    }
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    updateBackToTop();
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+  <script>
+    // 11. Theme Toggle (dark / light)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeStateEl = document.getElementById('theme-state');
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+    const themeStateMobile = document.getElementById('theme-state-mobile');
+    function applyTheme(theme) {
+      const light = theme === 'light';
+      document.documentElement.classList.toggle('light', light);
+      if (themeStateEl) themeStateEl.textContent = light ? 'LIGHT' : 'DARK';
+      if (themeStateMobile) themeStateMobile.textContent = light ? 'LIGHT' : 'DARK';
+      try { localStorage.setItem('akmTheme', light ? 'light' : 'dark'); } catch (e) {}
+    }
+    function flipTheme() {
+      applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+      showToast('THEME: ' + (document.documentElement.classList.contains('light') ? 'LIGHT' : 'DARK'));
+    }
+    applyTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    themeToggleBtn.addEventListener('click', flipTheme);
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', flipTheme);
+  </script>
+  <script>
+    // 12. Active Nav Link
+    (function markActiveNav() {
+      let file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      if (file === '') file = 'index.html';
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const href = (link.getAttribute('href') || '').toLowerCase();
+        if (href === file) {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'page');
+        }
+      });
+    })();
+  </script>
+  <script>
+    // 13. Page Transition (open up) for main content only: nav and footer stay still.
+    // Only one transition: it plays on page load. No close animation before leaving.
+    (function pageTransition() {
+      const mainEl = document.querySelector('main');
+      if (!mainEl) return;
+      function playOpen() {
+        mainEl.classList.remove('page-enter');
+        void mainEl.offsetWidth;
+        mainEl.classList.add('page-enter');
+      }
+      playOpen();
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) playOpen();
+      });
+    })();
+  </script>
+</body>
+</html>
