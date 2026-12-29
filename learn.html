@@ -582,6 +582,42 @@
       transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0 var(--nav-s);
     }
+
+    /* Top Status Bar & Navbar: fit every screen, nothing cut off */
+    header .site-header-bar { flex-wrap: wrap; row-gap: 0.45rem; }
+    header .site-brand { flex-shrink: 0; white-space: nowrap; }
+    header .site-header-actions { flex-shrink: 0; flex-wrap: nowrap; margin-left: auto; }
+    body > .top-status-bar .status-label,
+    body > .top-status-bar .status-clock { white-space: nowrap; }
+
+    #mobile-menu {
+      max-height: calc(100vh - 120px);
+      max-height: calc(100dvh - 120px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      gap: 0.45rem;
+      padding: 0.7rem 1rem 0.9rem;
+    }
+    #mobile-menu .mobile-nav-link {
+      display: block;
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    #mobile-menu #theme-toggle-mobile { margin-top: 0.2rem; }
+
+    @media (max-width: 639px) {
+      body > .top-status-bar { padding: 0.3rem 0.6rem; column-gap: 0.5rem; row-gap: 0.15rem; }
+      body > .top-status-bar .status-label { font-size: 0.7rem; letter-spacing: 0.01em; gap: 0.35rem; }
+      body > .top-status-bar .status-clock { font-size: 0.72rem; gap: 0.6rem; }
+      header .site-header-bar { padding: 0.5rem 0.55rem; gap: 0.4rem 0.4rem; }
+      header .site-brand { font-size: 0.5rem; gap: 0.1rem; }
+      header .site-header-actions { gap: 0.35rem; }
+      #terminal-toggle { font-size: 0.45rem; padding: 0.45rem 0.35rem; gap: 0.15rem; }
+      #mobile-menu-btn { font-size: 0.5rem; padding: 0.45rem 0.45rem; }
+      #theme-toggle { font-size: 0.5rem; padding: 0.45rem 0.4rem; }
+    }
   </style>
   <style>
     /* Search Bar & Filter Transitions */
@@ -639,12 +675,12 @@
   <div id="crt-overlay" class="crt-overlay" aria-hidden="true"></div>
 
   <!-- Top Live System Status Bar -->
-  <div class="bg-black border-b-2 border-arcade-green text-arcade-green px-4 py-1.5 text-sm md:text-base flex flex-wrap items-center justify-between gap-2">
-    <div class="flex items-center gap-2 font-term tracking-wider">
+  <div class="top-status-bar bg-black border-b-2 border-arcade-green text-arcade-green px-4 py-1.5 text-sm md:text-base flex flex-wrap items-center justify-between gap-2">
+    <div class="status-label flex items-center gap-2 font-term tracking-wider">
       <span class="inline-block w-2.5 h-2.5 bg-arcade-green status-pulse"></span>
       <span>SYSTEM STATUS: <strong class="text-white">ONLINE</strong></span>
     </div>
-    <div class="flex items-center gap-4 text-xs sm:text-sm font-term">
+    <div class="status-clock flex items-center gap-4 text-xs sm:text-sm font-term">
       <span class="text-arcade-cyan" id="live-clock">12:00:00 AM</span>
       <span class="text-arcade-amber hidden sm:inline">LVL 99</span>
     </div>
@@ -652,9 +688,9 @@
 
   <!-- Sticky Header / Navbar -->
   <header class="sticky top-0 z-50 bg-arcade-bg/95 border-b-4 border-black shadow-[0_4px_0_rgba(0,0,0,0.6)]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
+    <div class="site-header-bar max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Handle -->
-      <a href="index.html" class="font-pixel text-xs sm:text-sm text-arcade-green hover:text-arcade-amber transition flex items-center gap-1">
+      <a href="index.html" class="site-brand font-pixel text-xs sm:text-sm text-arcade-green hover:text-arcade-amber transition flex items-center gap-1">
         <span>root@akm:~#</span><span class="blink-cursor">_</span>
       </a>
 
@@ -670,7 +706,7 @@
       </nav>
 
       <!-- CRT Toggle & Mobile Menu Button -->
-      <div class="flex items-center gap-2">
+      <div class="site-header-actions flex items-center gap-2">
         <button
           id="terminal-toggle"
           type="button"
@@ -683,7 +719,7 @@
         <button
           id="mobile-menu-btn"
           type="button"
-          class="xl:hidden pixel-btn bg-arcade-green text-black text-[10px] px-2.5 py-2 whitespace-nowrap"
+          class="xl:hidden pixel-btn bg-arcade-green text-black text-[10px] px-2.5 py-2 whitespace-nowrap shrink-0"
           aria-label="Toggle navigation menu"
         >
           MENU
